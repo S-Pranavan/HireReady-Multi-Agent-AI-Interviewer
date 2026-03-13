@@ -1,0 +1,94 @@
+[
+    {
+        "topic": "React",
+        "concept": "React Components and Props",
+        "explanation": "React components are reusable pieces of UI, like LEGO blocks. Props are the way to pass data from parent to child components, like giving instructions to each block about what to display.",
+        "real_world_example": "Facebook's News Feed uses React components. Each post is a component that receives props (user name, content, likes) and renders them the same way every time. When you scroll, React efficiently updates only what changed.",
+        "code_example": "// Parent Component\nfunction UserProfile() {\n  return (\n    <div>\n      <Avatar name=\"Alice\" image=\"/alice.jpg\" />\n      <UserInfo name=\"Alice\" role=\"Developer\" />\n    </div>\n  );\n}\n\n// Child Component receiving props\nfunction Avatar({ name, image }) {\n  return (\n    <img \n      src={image} \n      alt={name}\n      className=\"avatar\"\n    />\n  );\n}",
+        "key_concepts": [
+            "Components",
+            "Props",
+            "JSX",
+            "Reusability"
+        ],
+        "resources": [
+            {
+                "title": "React Official Tutorial",
+                "url": "https://react.dev/learn"
+            },
+            {
+                "title": "Component Basics",
+                "url": "https://www.freecodecamp.org/news/react-components-jsx-props-for-beginners/"
+            }
+        ]
+    },
+    {
+        "topic": "JavaScript",
+        "concept": "Promises and Async/Await",
+        "explanation": "Promises handle asynchronous operations - tasks that take time (like fetching data from a server). Async/await makes promise code look synchronous and easier to read.",
+        "real_world_example": "When you order food online, you don't wait at the restaurant. You get a promise (order confirmation) and continue doing other things. When food is ready, the promise resolves and you're notified.",
+        "code_example": "// Old way with .then()\nfetch('https://api.github.com/users/octocat')\n  .then(response => response.json())\n  .then(data => console.log(data))\n  .catch(error => console.error(error));\n\n// Modern way with async/await\nasync function getUserData() {\n  try {\n    const response = await fetch('https://api.github.com/users/octocat');\n    const data = await response.json();\n    console.log(data);\n  } catch (error) {\n    console.error('Error:', error);\n  }\n}\n\ngetUserData();",
+        "key_concepts": [
+            "Promises",
+            "Async/Await",
+            "Try/Catch",
+            "API Calls"
+        ],
+        "resources": [
+            {
+                "title": "Async JavaScript",
+                "url": "https://javascript.info/async"
+            },
+            {
+                "title": "Promises Guide",
+                "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+            }
+        ]
+    },
+    {
+        "topic": "CSS",
+        "concept": "Flexbox Layout",
+        "explanation": "Flexbox is a CSS layout model that makes it easy to align and distribute space among items in a container, even when their size is unknown. It's much easier than old float-based layouts!",
+        "real_world_example": "Netflix's movie grid uses Flexbox to arrange thumbnails. As you resize the browser, Flexbox automatically adjusts spacing and wrapping without JavaScript.",
+        "code_example": "/* Container with flexbox */\n.movie-grid {\n  display: flex;\n  flex-wrap: wrap;  /* Wrap to next line if needed */\n  gap: 20px;  /* Space between items */\n  justify-content: space-between;  /* Distribute space */\n}\n\n.movie-card {\n  flex: 0 0 200px;  /* Don't grow/shrink, fixed 200px */\n}\n\n/* Center items vertically and horizontally */\n.center-box {\n  display: flex;\n  justify-content: center;  /* Horizontal center */\n  align-items: center;  /* Vertical center */\n  height: 100vh;\n}",
+        "key_concepts": [
+            "display: flex",
+            "justify-content",
+            "align-items",
+            "flex-direction"
+        ],
+        "resources": [
+            {
+                "title": "Flexbox Froggy Game",
+                "url": "https://flexboxfroggy.com/"
+            },
+            {
+                "title": "Complete Guide to Flexbox",
+                "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+            }
+        ]
+    },
+    {
+        "topic": "web performance",
+        "concept": "Frontend Performance Optimization",
+        "explanation": "Web performance is about making websites load and run fast. Every second of delay can cost users and revenue. Good performance means happy users!",
+        "real_world_example": "Amazon found that every 100ms of delay costs them 1% in sales. That's why they optimize images, use CDNs, lazy-load content, and minimize JavaScript. Pinterest reduced load time and saw 15% more sign-ups.",
+        "code_example": "// Bad: Loading large image immediately\n<img src=\"huge-image-5mb.jpg\" />\n\n// Good: Lazy loading\n<img \n  src=\"placeholder.jpg\" \n  data-src=\"huge-image-5mb.jpg\"\n  loading=\"lazy\"  /* Browser lazy-loads automatically */\n/>\n\n// Code splitting in React\nimport React, { lazy, Suspense } from 'react';\n\n// Don't load heavy component until needed\nconst HeavyComponent = lazy(() => import('./HeavyComponent'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<div>Loading...</div>}>\n      <HeavyComponent />\n    </Suspense>\n  );\n}",
+        "key_concepts": [
+            "Lazy Loading",
+            "Code Splitting",
+            "Image Optimization",
+            "Caching"
+        ],
+        "resources": [
+            {
+                "title": "Web Performance Guide",
+                "url": "https://web.dev/performance/"
+            },
+            {
+                "title": "Lighthouse Tool",
+                "url": "https://developers.google.com/web/tools/lighthouse"
+            }
+        ]
+    }
+]

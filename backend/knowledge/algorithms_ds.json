@@ -1,0 +1,99 @@
+[
+    {
+        "topic": "algorithms",
+        "concept": "Algorithm Basics",
+        "explanation": "An algorithm is a step-by-step procedure or formula for solving a problem. It's like a recipe that tells the computer exactly what to do. Every program you write uses algorithms!",
+        "real_world_example": "Google Maps uses Dijkstra's algorithm to find the shortest route between two places. When you ask for directions, it examines all possible routes and picks the fastest one, considering traffic and distance.",
+        "code_example": "# Simple algorithm to find maximum number\ndef find_max(numbers):\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n\nnumbers = [3, 7, 2, 9, 1]\nprint(find_max(numbers))  # Output: 9",
+        "key_concepts": [
+            "Step-by-step instructions",
+            "Problem solving",
+            "Efficiency matters"
+        ],
+        "resources": [
+            {
+                "title": "Introduction to Algorithms",
+                "url": "https://www.geeksforgeeks.org/fundamentals-of-algorithms/"
+            },
+            {
+                "title": "Algorithm Visualizations",
+                "url": "https://visualgo.net/"
+            },
+            {
+                "title": "Big O Cheat Sheet",
+                "url": "https://www.bigocheatsheet.com/"
+            }
+        ]
+    },
+    {
+        "topic": "data structures",
+        "concept": "Data Structure Fundamentals",
+        "explanation": "Data structures are ways to organize and store data efficiently. Choosing the right data structure is like choosing the right container - you wouldn't store soup in a colander!",
+        "real_world_example": "Instagram uses a hash table (dictionary) to quickly find user profiles. When you search for '@username', it doesn't check every user - it uses the hash table to jump directly to that user's data in milliseconds.",
+        "code_example": "# Array/List - ordered collection\nscores = [95, 87, 92, 78]\n\n# Dictionary/Hash Table - key-value pairs  \nuser_data = {\n    'name': 'Alice',\n    'age': 25,\n    'email': 'alice@example.com'\n}\n\n# Set - unique values only\ntags = {'python', 'javascript', 'python'}  # Duplicate removed\nprint(tags)  # {'python', 'javascript'}",
+        "key_concepts": [
+            "Arrays",
+            "Lists",
+            "Dictionaries",
+            "Trees",
+            "Graphs"
+        ],
+        "resources": [
+            {
+                "title": "Data Structures Guide",
+                "url": "https://www.programiz.com/dsa"
+            },
+            {
+                "title": "Interactive DS Tutorial",
+                "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"
+            }
+        ]
+    },
+    {
+        "topic": "time complexity",
+        "concept": "Big O Notation",
+        "explanation": "Big O notation describes how fast an algorithm runs as the input size grows. It's not about exact time, but about how performance scales. O(n) means linear time - double the input, double the time.",
+        "real_world_example": "Finding a word in a dictionary: If you flip through every page (O(n)), it's slow. But if you use binary search - opening to the middle, then middle of the half, etc. - you get O(log n) which is much faster.",
+        "code_example": "# O(1) - Constant time: Always same speed\ndef get_first(items):\n    return items[0]  # Always one operation\n\n# O(n) - Linear time: Proportional to input size  \ndef find_item(items, target):\n    for item in items:  # Checks each item\n        if item == target:\n            return True\n    return False\n\n# O(n²) - Quadratic: Nested loops\ndef find_duplicates(items):\n    for i in items:\n        for j in items:  # For each item, check all items\n            if i == j:\n                print('Duplicate')",
+        "key_concepts": [
+            "O(1)",
+            "O(n)",
+            "O(log n)",
+            "O(n²)",
+            "Time vs Space"
+        ],
+        "resources": [
+            {
+                "title": "Big O Explained",
+                "url": "https://www.freecodecamp.org/news/big-o-notation-why-it-matters-and-why-it-doesnt-1674cfa8a23c/"
+            },
+            {
+                "title": "Complexity Comparison",
+                "url": "https://www.bigocheatsheet.com/"
+            }
+        ]
+    },
+    {
+        "topic": "recursion",
+        "concept": "Recursive Functions",
+        "explanation": "Recursion is when a function calls itself to solve a problem by breaking it into smaller versions of the same problem. It's like those Russian nesting dolls - each one contains a smaller version inside!",
+        "real_world_example": "File system navigation: To count all files in a folder, you count files in that folder, then recursively count files in each subfolder, then in their subfolders, and so on until you reach the bottom.",
+        "code_example": "# Calculate factorial: 5! = 5 × 4 × 3 × 2 × 1\ndef factorial(n):\n    # Base case:Stop recursion\n    if n == 0 or n == 1:\n        return 1\n    # Recursive case: Call itself with smaller n\n    return n * factorial(n - 1)\n\nprint(factorial(5))  # 5 * 4 * 3 * 2 * 1 = 120\n\n# How it works:\n# factorial(5) = 5 * factorial(4)\n# factorial(4) = 4 * factorial(3)\n# factorial(3) = 3 * factorial(2)\n# factorial(2) = 2 * factorial(1)\n# factorial(1) = 1  <- Base case!",
+        "key_concepts": [
+            "Base case",
+            "Recursive case",
+            "Call stack",
+            "Divide and conquer"
+        ],
+        "resources": [
+            {
+                "title": "Recursion Explained",
+                "url": "https://www.programiz.com/python-programming/recursion"
+            },
+            {
+                "title": "Visualize Recursion",
+                "url": "https://www.cs.usfca.edu/~galles/visualization/RecursiveTree.html"
+            }
+        ]
+    }
+]

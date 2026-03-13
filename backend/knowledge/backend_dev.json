@@ -1,0 +1,140 @@
+[
+    {
+        "topic": "REST API",
+        "concept": "RESTful API Design",
+        "explanation": "REST is an architectural style for building APIs. It uses HTTP methods (GET, POST, PUT, DELETE) to perform operations on resources. Think of it like a menu at a restaurant - you know what's available and how to order it.",
+        "real_world_example": "Twitter's API is RESTful. To get tweets, you GET /tweets. To post a new tweet, you POST to /tweets. To delete, you DELETE /tweets/:id. Each resource (tweets, users) has a clear URL and supports standard operations.",
+        "code_example": "# Python Flask REST API example\nfrom flask import Flask, jsonify, request\n\napp = Flask(__name__)\nusers = []  # In-memory database\n\n# GET - Retrieve all users\n@app.route('/api/users', methods=['GET'])\ndef get_users():\n    return jsonify(users)\n\n# POST - Create new user\n@app.route('/api/users', methods=['POST'])\ndef create_user():\n    data = request.get_json()\n    user = {'id': len(users) + 1, 'name': data['name']}\n    users.append(user)\n    return jsonify(user), 201",
+        "key_concepts": [
+            "HTTP Methods",
+            "Status Codes",
+            "Resource URLs",
+            "Stateless"
+        ],
+        "resources": [
+            {
+                "title": "REST API Tutorial",
+                "url": "https://restfulapi.net/"
+            },
+            {
+                "title": "HTTP Status Codes",
+                "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+            }
+        ]
+    },
+    {
+        "topic": "databases",
+        "concept": "SQL vs NoSQL Databases",
+        "explanation": "SQL databases (like PostgreSQL, MySQL) store data in tables with strict schemas. NoSQL databases (like MongoDB, Redis) are more flexible and store data as documents, key-values, or graphs.",
+        "real_world_example": "Banks use SQL databases because transactions need ACID guarantees. Netflix uses NoSQL (Cassandra) for viewing history because it needs to scale massively and doesn't need complex joins.",
+        "code_example": "# SQL (PostgreSQL)\nCREATE TABLE users (\n    id SERIAL PRIMARY KEY,\n    name VARCHAR(100),\n    email VARCHAR(100) UNIQUE\n);\n\nSELECT users.name, COUNT(orders.id) as order_count\nFROM users\nLEFT JOIN orders ON users.id = orders.user_id\nGROUP BY users.id;\n\n# NoSQL (MongoDB)\ndb.users.insertOne({\n  name: 'Alice',\n  email: 'alice@example.com',\n  orders: ['order1', 'order2']\n});",
+        "key_concepts": [
+            "ACID",
+            "Schema Design",
+            "Scalability",
+            "Joins vs Denormalization"
+        ],
+        "resources": [
+            {
+                "title": "SQL Tutorial",
+                "url": "https://www.w3schools.com/sql/"
+            },
+            {
+                "title": "MongoDB Docs",
+                "url": "https://docs.mongodb.com/"
+            }
+        ]
+    },
+    {
+        "topic": "caching",
+        "concept": "Caching Strategies",
+        "explanation": "Caching stores frequently accessed data in fast storage (like RAM) to reduce database load and improve response times. Common strategies include cache-aside, write-through, and write-behind.",
+        "real_world_example": "Reddit caches hot posts in Redis. When you visit r/popular, the first request hits the database, but subsequent requests for the next 5 minutes come from Redis cache - reducing database load by 95%.",
+        "code_example": "# Redis caching with Python\nimport redis\nimport json\n\nredis_client = redis.Redis(host='localhost', port=6379)\n\ndef get_user(user_id):\n    # Try cache first\n    cached = redis_client.get(f'user:{user_id}')\n    if cached:\n        return json.loads(cached)\n    \n    # Cache miss - fetch from database\n    user = db.query('SELECT * FROM users WHERE id = ?', user_id)\n    \n    # Store in cache for 5 minutes\n    redis_client.setex(f'user:{user_id}', 300, json.dumps(user))\n    return user",
+        "key_concepts": [
+            "Cache Hit/Miss",
+            "TTL",
+            "Eviction Policies",
+            "Redis"
+        ],
+        "resources": [
+            {
+                "title": "Redis Tutorial",
+                "url": "https://redis.io/docs/getting-started/"
+            },
+            {
+                "title": "Caching Best Practices",
+                "url": "https://aws.amazon.com/caching/best-practices/"
+            }
+        ]
+    },
+    {
+        "topic": "authentication",
+        "concept": "JWT Authentication",
+        "explanation": "JSON Web Tokens (JWT) are a secure way to transmit information between parties. They're commonly used for authentication - the server generates a token after login, and the client sends it with each request.",
+        "real_world_example": "When you log into GitHub, the server creates a JWT containing your user ID and permissions. Every API request you make includes this token, so GitHub knows who you are without hitting the database every time.",
+        "code_example": "# JWT with Python (Flask)\nimport jwt\nfrom datetime import datetime, timedelta\n\nSECRET_KEY = 'your-secret-key'\n\n@app.route('/login', methods=['POST'])\ndef login():\n    user = authenticate(request.json['username'], request.json['password'])\n    if user:\n        token = jwt.encode({\n            'user_id': user.id,\n            'exp': datetime.utcnow() + timedelta(hours=24)\n        }, SECRET_KEY, algorithm='HS256')\n        return jsonify({'token': token})\n    return jsonify({'error': 'Invalid credentials'}), 401\n\n@app.route('/protected')\ndef protected():\n    token = request.headers.get('Authorization')\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])\n        return jsonify({'message': f\"Hello user {payload['user_id']}\"})\n    except jwt.ExpiredSignatureError:\n        return jsonify({'error': 'Token expired'}), 401",
+        "key_concepts": [
+            "Tokens",
+            "Signatures",
+            "Expiration",
+            "Security"
+        ],
+        "resources": [
+            {
+                "title": "JWT Introduction",
+                "url": "https://jwt.io/introduction"
+            },
+            {
+                "title": "Auth Best Practices",
+                "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+            }
+        ]
+    },
+    {
+        "topic": "docker",
+        "concept": "Containerization with Docker",
+        "explanation": "Docker packages applications and their dependencies into containers - lightweight, portable units that run consistently across different environments. It's like shipping your app in a standardized box.",
+        "real_world_example": "Uber uses Docker to deploy microservices. Each service (payments, rides, notifications) runs in its own container. If the payments service needs Python 3.9 and the rides service needs Python 3.8, no problem - each container has its own environment.",
+        "code_example": "# Dockerfile\nFROM python:3.9-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\n\nCMD [\"python\", \"app.py\"]\n\n# Build and run\n$ docker build -t myapp .\n$ docker run -p 8000:8000 myapp",
+        "key_concepts": [
+            "Images",
+            "Containers",
+            "Dockerfile",
+            "Volumes"
+        ],
+        "resources": [
+            {
+                "title": "Docker Docs",
+                "url": "https://docs.docker.com/get-started/"
+            },
+            {
+                "title": "Docker Tutorial",
+                "url": "https://www.freecodecamp.org/news/the-docker-handbook/"
+            }
+        ]
+    },
+    {
+        "topic": "api_security",
+        "concept": "API Security Best Practices",
+        "explanation": "Securing APIs involves authentication, authorization, rate limiting, input validation, and encryption. Most vulnerabilities come from not validating input or missing authorization checks.",
+        "real_world_example": "In 2019, a vulnerability in Capital One's API allowed an attacker to access 100 million customer records. The issue? Missing authorization checks that let anyone access any customer's data by changing a URL parameter.",
+        "code_example": "# Secure API endpoint\nfrom flask_limiter import Limiter\nfrom functools import wraps\n\nlimiter = Limiter(app, key_func=lambda: request.remote_addr)\n\ndef require_auth(f):\n    @wraps(f)\n    def decorated(*args, **kwargs):\n        token = request.headers.get('Authorization')\n        if not token or not verify_token(token):\n            return jsonify({'error': 'Unauthorized'}), 401\n        return f(*args, **kwargs)\n    return decorated\n\n@app.route('/api/users/<user_id>')\n@limiter.limit('100/hour')  # Rate limiting\n@require_auth\ndef get_user(user_id):\n    # Authorization check\n    if current_user.id != user_id and not current_user.is_admin:\n        return jsonify({' error': 'Forbidden'}), 403\n    \n    # Input validation\n    if not user_id.isdigit():\n        return jsonify({'error': 'Invalid ID'}), 400\n    \n    user = db.get_user(int(user_id))\n    return jsonify(user)",
+        "key_concepts": [
+            "Authentication",
+            "Authorization",
+            "Rate Limiting",
+            "Input Validation"
+        ],
+        "resources": [
+            {
+                "title": "OWASP API Security",
+                "url": "https://owasp.org/www-project-api-security/"
+            },
+            {
+                "title": "API Security Checklist",
+                "url": "https://github.com/shieldfy/API-Security-Checklist"
+            }
+        ]
+    }
+]

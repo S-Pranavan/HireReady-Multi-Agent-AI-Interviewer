@@ -1,0 +1,85 @@
+[
+    {
+        "topic": "data structures",
+        "concept": "General Data Structures",
+        "explanation": "Data structures are specialized formats for organizing, processing, retrieving, and storing data. Choosing the right data structure (like Arrays, Linked Lists, Trees, Hash Maps) is crucial for writing efficient algorithms.",
+        "real_world_example": "Web browsers use a Stack for the Back button. The OS uses a Queue for printer jobs. Social networks use Graphs to model friendships.",
+        "code_example": "// Choosing the right structure:\n// Need fast lookup? Use HashMap (O(1))\n// Need sorted data? Use BST or Balanced Tree (O(log n))",
+        "resources": [
+            {
+                "title": "Data Structures Impact on Performance",
+                "url": "https://www.freecodecamp.org/news/data-structures-101/"
+            },
+            {
+                "title": "Choosing the Right Data Structure",
+                "url": "https://stackoverflow.com/questions/1539158/how-to-choose-the-right-data-structure"
+            }
+        ],
+        "role": "software_engineer",
+        "level": "junior"
+    },
+    {
+        "topic": "data structures",
+        "concept": "Arrays vs Linked Lists",
+        "explanation": "Arrays store elements in contiguous memory locations, allowing O(1) random access but O(n) insertions/deletions. Linked Lists store nodes with references to the next node, allowing O(1) insertions/deletions at known positions but only O(n) sequential access.",
+        "real_world_example": "Use Arrays for a stock price history where you need to jump to a specific date instantly. Use Linked Lists for a music playlist queue where you frequently add or remove songs from the middle.",
+        "code_example": "// Array access\nint price = prices[5]; // O(1)\n\n// Linked List insert\nnode.next = new_node; // O(1)",
+        "resources": [
+            {
+                "title": "Arrays vs Linked Lists - GeeksforGeeks",
+                "url": "https://www.geeksforgeeks.org/linked-list-vs-array/"
+            },
+            {
+                "title": "Data Structures Visualizations",
+                "url": "https://www.cs.usfca.edu/~galles/visualization/Algorithms.html"
+            }
+        ],
+        "role": "software_engineer",
+        "level": "junior"
+    },
+    {
+        "topic": "data structures",
+        "concept": "Hash Maps (Dictionaries)",
+        "explanation": "Hash Maps provide O(1) average time complexity for lookups, insertions, and deletions by using a hash function to map keys to indices. They are efficient for key-value pair storage but do not maintain order (unless specified like LinkedHashMap).",
+        "real_world_example": "Used in database indexing, caching user sessions (SessionID -> UserData), and counting word frequencies in a document.",
+        "code_example": "user_cache = {'id_123': 'Alice'}\nprint(user_cache['id_123']) # O(1)",
+        "resources": [
+            {
+                "title": "Hashing and Hash Tables",
+                "url": "https://en.wikipedia.org/wiki/Hash_table"
+            }
+        ],
+        "role": "software_engineer",
+        "level": "junior"
+    },
+    {
+        "topic": "data structures",
+        "concept": "Stacks and Queues",
+        "explanation": "Stacks follow LIFO (Last-In-First-Out) principle, while Queues follow FIFO (First-In-First-Out). Stacks are used for function call management (recursion) and undo mechanisms. Queues are used for task scheduling and breadth-first search (BFS).",
+        "real_world_example": "Stack: Browser back button history. Queue: Printer job spooling or customer support ticket handling.",
+        "code_example": "stack.push(1); val = stack.pop(); // LIFO\nqueue.enqueue(1); val = queue.dequeue(); // FIFO",
+        "resources": [
+            {
+                "title": "Stack vs Queue",
+                "url": "https://www.javatpoint.com/stack-vs-queue"
+            }
+        ],
+        "role": "software_engineer",
+        "level": "junior"
+    },
+    {
+        "topic": "algorithms",
+        "concept": "Time Complexity (Big O)",
+        "explanation": "Big O notation describes the upper bound of an algorithm's runtime or space requirements in terms of input size (n). It helps predict scalability. O(1) is constant, O(log n) is logarithmic (binary search), O(n) is linear, O(n^2) is quadratic (nested loops).",
+        "real_world_example": "Scanning a list item by item is O(n). A binary search on a sorted phonebook is O(log n). Comparing every user with every other user is O(n^2).",
+        "code_example": "// O(n) \nfor(int i=0; i<n; i++) { print(i); }",
+        "resources": [
+            {
+                "title": "Big O Cheat Sheet",
+                "url": "https://www.bigocheatsheet.com/"
+            }
+        ],
+        "role": "software_engineer",
+        "level": "junior"
+    }
+]

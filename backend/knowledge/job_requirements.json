@@ -1,0 +1,396 @@
+{
+    "backend_engineer": {
+        "intern": {
+            "required_skills": [
+                "HTTP & Web Basics",
+                "Basic Scripting",
+                "Git Basics",
+                "SQL Fundamentals",
+                "API Basics"
+            ],
+            "competency_level": "Can write simple scripts, understand basic web concepts, follow tutorials",
+            "description": "Entry-level backend development with focus on fundamentals"
+        },
+        "junior": {
+            "required_skills": [
+                "RESTful API Implementation",
+                "Database Interactions (SQL)",
+                "Git Workflows",
+                "Basic Testing",
+                "Error Handling",
+                "JSON/Data Formats"
+            ],
+            "competency_level": "Can build basic APIs, write efficient queries, work in a team codebase",
+            "description": "Junior backend developer capable of implementing features under guidance"
+        },
+        "mid_level": {
+            "required_skills": [
+                "System Design (Scalability)",
+                "Authentication & Security",
+                "Caching Strategies",
+                "Message Queues",
+                "Database Optimization",
+                "API Design Patterns",
+                "Microservices Basics"
+            ],
+            "competency_level": "Can design scalable systems, implement security best practices, optimize performance",
+            "description": "Mid-level backend engineer handling complex features and system architecture"
+        },
+        "senior": {
+            "required_skills": [
+                "Microservices & Distributed Systems",
+                "Observability & Reliability",
+                "Event-Driven Architecture",
+                "Performance Optimization",
+                "Security Best Practices",
+                "System Architecture",
+                "Technical Leadership"
+            ],
+            "competency_level": "Can architect large-scale systems, mentor juniors, make critical technical decisions",
+            "description": "Senior backend engineer leading architecture and technical strategy"
+        }
+    },
+    "software_engineer": {
+        "intern": {
+            "required_skills": [
+                "Version Control (Git)",
+                "Debugging & IDE Skills",
+                "Basic Algorithms",
+                "Code Reading",
+                "Programming Fundamentals"
+            ],
+            "competency_level": "Can write basic programs, use version control, debug simple issues",
+            "description": "Entry-level software engineer learning development practices"
+        },
+        "junior": {
+            "required_skills": [
+                "Clean Code & Refactoring",
+                "Unit Testing",
+                "Data Structures",
+                "Code Review Basics",
+                "Debugging Skills",
+                "Development Workflows"
+            ],
+            "competency_level": "Can write maintainable code, test effectively, participate in code reviews",
+            "description": "Junior software engineer building quality software"
+        },
+        "mid_level": {
+            "required_skills": [
+                "Design Patterns",
+                "Code Review & Mentorship",
+                "System Design Basics",
+                "Performance Optimization",
+                "Testing Strategies",
+                "Refactoring Legacy Code"
+            ],
+            "competency_level": "Can apply design patterns, mentor juniors, design maintainable systems",
+            "description": "Mid-level software engineer leading development efforts"
+        },
+        "senior": {
+            "required_skills": [
+                "Architecture & Trade-offs",
+                "Cross-Functional Leadership",
+                "Technical Strategy",
+                "System Design Mastery",
+                "Team Leadership",
+                "Stakeholder Management"
+            ],
+            "competency_level": "Can architect systems, lead teams, align technical and business goals",
+            "description": "Senior software engineer driving technical excellence"
+        }
+    },
+    "frontend_engineer": {
+        "intern": {
+            "required_skills": [
+                "HTML & CSS Foundations",
+                "JavaScript Basics",
+                "DOM Manipulation",
+                "Browser DevTools",
+                "Responsive Design Basics"
+            ],
+            "competency_level": "Can build basic web pages, style with CSS, add interactivity with JavaScript",
+            "description": "Entry-level frontend development with core web technologies"
+        },
+        "junior": {
+            "required_skills": [
+                "Modern Frameworks (React/Vue)",
+                "Responsive Design",
+                "State Management Basics",
+                "API Integration",
+                "CSS Preprocessors",
+                "Component Architecture"
+            ],
+            "competency_level": "Can build interactive UIs, manage component state, integrate with APIs",
+            "description": "Junior frontend engineer building modern web applications"
+        },
+        "mid_level": {
+            "required_skills": [
+                "State Management",
+                "Web Accessibility (a11y)",
+                "Performance Basics",
+                "Build Tools",
+                "Cross-Browser Compatibility",
+                "Advanced CSS"
+            ],
+            "competency_level": "Can architect frontend applications, ensure accessibility, optimize performance",
+            "description": "Mid-level frontend engineer creating scalable UI architectures"
+        },
+        "senior": {
+            "required_skills": [
+                "Performance Optimization",
+                "Frontend Architecture",
+                "Design Systems",
+                "Micro-Frontends",
+                "Web Performance",
+                "Technical Leadership"
+            ],
+            "competency_level": "Can design frontend architecture, build design systems, lead frontend teams",
+            "description": "Senior frontend engineer defining frontend strategy"
+        }
+    },
+    "devops_engineer": {
+        "intern": {
+            "required_skills": [
+                "Linux CLI",
+                "Scripting Basics",
+                "Basic Networking",
+                "Command Line Tools",
+                "Version Control"
+            ],
+            "competency_level": "Can navigate Linux, write basic scripts, understand networking fundamentals",
+            "description": "Entry-level DevOps learning infrastructure basics"
+        },
+        "junior": {
+            "required_skills": [
+                "CI/CD Implementation",
+                "Containerization (Docker)",
+                "Cloud Basics",
+                "Monitoring Basics",
+                "Scripting (Bash/Python)",
+                "Configuration Management"
+            ],
+            "competency_level": "Can set up CI/CD pipelines, containerize applications, deploy to cloud",
+            "description": "Junior DevOps engineer automating deployment workflows"
+        },
+        "mid_level": {
+            "required_skills": [
+                "Infrastructure as Code (IaC)",
+                "Cloud Services (AWS/Azure)",
+                "Kubernetes Basics",
+                "Security Best Practices",
+                "Network Configuration",
+                "Database Administration"
+            ],
+            "competency_level": "Can manage infrastructure as code, configure cloud services, handle security",
+            "description": "Mid-level DevOps managing complex infrastructure"
+        },
+        "senior": {
+            "required_skills": [
+                "Kubernetes & Orchestration",
+                "SRE & Incident Management",
+                "Platform Engineering",
+                "Disaster Recovery",
+                "Cost Optimization",
+                "Team Leadership"
+            ],
+            "competency_level": "Can architect cloud platforms, lead incident response, optimize infrastructure costs",
+            "description": "Senior DevOps engineer leading infrastructure strategy"
+        }
+    },
+    "data_analyst": {
+        "intern": {
+            "required_skills": [
+                "Spreadsheet Mastery",
+                "Basic SQL",
+                "Data Interpretation",
+                "Chart Creation",
+                "Basic Statistics"
+            ],
+            "competency_level": "Can analyze data in spreadsheets, write basic queries, create simple visualizations",
+            "description": "Entry-level data analysis with foundational tools"
+        },
+        "junior": {
+            "required_skills": [
+                "Data Visualization",
+                "Data Cleaning & Prep",
+                "SQL Proficiency",
+                "Basic Analytics",
+                "BI Tools",
+                "Statistical Thinking"
+            ],
+            "competency_level": "Can clean data, create dashboards, perform exploratory analysis",
+            "description": "Junior data analyst turning data into insights"
+        },
+        "mid_level": {
+            "required_skills": [
+                "Statistical Inference",
+                "Dashboard Design",
+                "A/B Testing",
+                "Python for Analysis",
+                "Advanced SQL",
+                "Business Intelligence"
+            ],
+            "competency_level": "Can design experiments, build self-service dashboards, drive business decisions",
+            "description": "Mid-level data analyst leading analytical projects"
+        },
+        "senior": {
+            "required_skills": [
+                "Strategic Impact",
+                "Advanced Analytics",
+                "Predictive Modeling",
+                "Stakeholder Management",
+                "Data Strategy",
+                "Team Leadership"
+            ],
+            "competency_level": "Can define data strategy, lead analytical teams, drive business transformation",
+            "description": "Senior data analyst shaping business strategy with data"
+        }
+    },
+    "data_scientist": {
+        "intern": {
+            "required_skills": [
+                "Python for Data Science",
+                "Math Foundations",
+                "Basic Statistics",
+                "Data Manipulation",
+                "Visualization Libraries"
+            ],
+            "competency_level": "Can use Python libraries, understand mathematical concepts, visualize data",
+            "description": "Entry-level data science with programming and math fundamentals"
+        },
+        "junior": {
+            "required_skills": [
+                "Machine Learning Algorithms",
+                "Exploratory Data Analysis",
+                "Feature Engineering Basics",
+                "Model Evaluation",
+                "Scikit-Learn",
+                "Statistical Analysis"
+            ],
+            "competency_level": "Can train ML models, evaluate performance, engineer features",
+            "description": "Junior data scientist building predictive models"
+        },
+        "mid_level": {
+            "required_skills": [
+                "Feature Engineering",
+                "Model Evaluation",
+                "Deep Learning Basics",
+                "Experimentation",
+                "Model Tuning",
+                "Production ML Basics"
+            ],
+            "competency_level": "Can optimize models, design experiments, understand business impact",
+            "description": "Mid-level data scientist delivering production models"
+        },
+        "senior": {
+            "required_skills": [
+                "MLOps & Deployment",
+                "Deep Learning",
+                "Research & Innovation",
+                "Technical Leadership",
+                "Model Architecture",
+                "Business Strategy"
+            ],
+            "competency_level": "Can deploy models at scale, lead ML projects, drive innovation",
+            "description": "Senior data scientist leading ML strategy"
+        }
+    },
+    "ml_engineer": {
+        "intern": {
+            "required_skills": [
+                "Python Proficiency",
+                "Framework Basics",
+                "Linear Algebra",
+                "ML Fundamentals",
+                "Data Processing"
+            ],
+            "competency_level": "Can write Python code, use ML frameworks, understand math basics",
+            "description": "Entry-level ML engineering with programming fundamentals"
+        },
+        "junior": {
+            "required_skills": [
+                "Data Pipelines",
+                "Model Training",
+                "PyTorch/TensorFlow",
+                "Experiment Tracking",
+                "Model Evaluation",
+                "Version Control for ML"
+            ],
+            "competency_level": "Can build training pipelines, track experiments, train models reproducibly",
+            "description": "Junior ML engineer building ML systems"
+        },
+        "mid_level": {
+            "required_skills": [
+                "Model Optimization",
+                "API Development",
+                "Distributed Training Basics",
+                "Model Serving",
+                "Performance Tuning",
+                "Infrastructure Basics"
+            ],
+            "competency_level": "Can optimize models, serve via API, handle production workloads",
+            "description": "Mid-level ML engineer deploying production ML systems"
+        },
+        "senior": {
+            "required_skills": [
+                "Distributed Training",
+                "ML Infrastructure",
+                "System Architecture",
+                "Performance Optimization",
+                "Team Leadership",
+                "Research Implementation"
+            ],
+            "competency_level": "Can architect ML platforms, lead engineering teams, scale models",
+            "description": "Senior ML engineer building ML infrastructure at scale"
+        }
+    },
+    "qa_engineer": {
+        "intern": {
+            "required_skills": [
+                "Manual Testing",
+                "Test Case Design",
+                "Bug Reporting",
+                "Testing Fundamentals",
+                "Browser Testing"
+            ],
+            "competency_level": "Can execute test cases, report bugs clearly, understand testing principles",
+            "description": "Entry-level QA learning testing methodologies"
+        },
+        "junior": {
+            "required_skills": [
+                "Test Automation (Web)",
+                "API Testing",
+                "Testing Frameworks",
+                "Bug Tracking Tools",
+                "Test Planning",
+                "Regression Testing"
+            ],
+            "competency_level": "Can automate tests, validate APIs, design test strategies",
+            "description": "Junior QA engineer automating testing workflows"
+        },
+        "mid_level": {
+            "required_skills": [
+                "CI/CD Integration",
+                "Mobile Testing",
+                "Performance Testing Basics",
+                "Test Architecture",
+                "Security Testing Basics",
+                "Test Strategy"
+            ],
+            "competency_level": "Can integrate tests into CI/CD, test mobile apps, design test architecture",
+            "description": "Mid-level QA engineer leading quality initiatives"
+        },
+        "senior": {
+            "required_skills": [
+                "Performance Testing",
+                "Test Strategy",
+                "Quality Engineering",
+                "Team Leadership",
+                "Test Infrastructure",
+                "Risk Management"
+            ],
+            "competency_level": "Can define quality strategy, lead QA teams, architect test infrastructure",
+            "description": "Senior QA engineer driving quality culture"
+        }
+    }
+}
